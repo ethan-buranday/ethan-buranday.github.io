@@ -193,15 +193,82 @@
     })
     .join("");
 
+  /* Icon positions: draggable, remembered in localStorage */
+  const ICON_W = 86, ICON_H = 88, CELL_W = 90, CELL_H = 92, PAD = 8;
+  const POS_KEY = "desktop-icon-positions";
+  let iconPos = {};
+  try { iconPos = JSON.parse(localStorage.getItem(POS_KEY)) || {}; } catch (_) { iconPos = {}; }
+
+  function defaultSlot(index) {
+    const rows = Math.max(1, Math.floor((iconsEl.clientHeight - PAD * 2) / CELL_H));
+    return { x: PAD + Math.floor(index / rows) * CELL_W, y: PAD + (index % rows) * CELL_H };
+  }
+  function clampPos(p) {
+    return {
+      x: Math.min(Math.max(0, p.x), Math.max(0, iconsEl.clientWidth - ICON_W)),
+      y: Math.min(Math.max(0, p.y), Math.max(0, iconsEl.clientHeight - ICON_H)),
+    };
+  }
+  function layoutIcons() {
+    iconsEl.querySelectorAll(".desk-icon").forEach((btn, i) => {
+      const p = clampPos(iconPos[btn.dataset.app] || defaultSlot(i));
+      btn.style.left = p.x + "px";
+      btn.style.top = p.y + "px";
+    });
+  }
+  function saveIconPos() {
+    try { localStorage.setItem(POS_KEY, JSON.stringify(iconPos)); } catch (_) {}
+  }
+  function arrangeIcons() {
+    iconPos = {};
+    try { localStorage.removeItem(POS_KEY); } catch (_) {}
+    layoutIcons();
+  }
+  layoutIcons();
+  window.addEventListener("resize", layoutIcons);
+
+  let suppressClick = false;
+  iconsEl.addEventListener("pointerdown", (e) => {
+    const btn = e.target.closest(".desk-icon");
+    if (!btn || e.button !== 0) return;
+    selectIcon(btn);
+    const sx = e.clientX, sy = e.clientY;
+    const startX = btn.offsetLeft, startY = btn.offsetTop;
+    let moved = false;
+    const move = (ev) => {
+      const dx = ev.clientX - sx, dy = ev.clientY - sy;
+      if (!moved && Math.hypot(dx, dy) < 5) return;
+      if (!moved) { moved = true; btn.classList.add("dragging"); document.body.classList.add("dragging"); }
+      const p = clampPos({ x: startX + dx, y: startY + dy });
+      btn.style.left = p.x + "px";
+      btn.style.top = p.y + "px";
+    };
+    const up = () => {
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", up);
+      window.removeEventListener("pointercancel", up);
+      if (!moved) return;
+      btn.classList.remove("dragging");
+      document.body.classList.remove("dragging");
+      iconPos[btn.dataset.app] = { x: btn.offsetLeft, y: btn.offsetTop };
+      saveIconPos();
+      suppressClick = true;
+      setTimeout(() => (suppressClick = false), 0);
+    };
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", up);
+    window.addEventListener("pointercancel", up);
+  });
+
   iconsEl.addEventListener("click", (e) => {
     const btn = e.target.closest(".desk-icon");
-    if (!btn) return;
+    if (!btn || suppressClick) return;
     selectIcon(btn);
     if (isTouch) openApp(btn.dataset.app);
   });
   iconsEl.addEventListener("dblclick", (e) => {
     const btn = e.target.closest(".desk-icon");
-    if (btn) openApp(btn.dataset.app);
+    if (btn && !suppressClick) openApp(btn.dataset.app);
   });
   iconsEl.addEventListener("keydown", (e) => {
     const btn = e.target.closest(".desk-icon");
@@ -528,6 +595,7 @@
     });
     items.push({ sep: true });
     items.push({ label: "About Me", icon: "user", action: () => openApp("about-me") });
+    items.push({ label: "Arrange icons", action: arrangeIcons });
     items.push({ label: "Close all windows", action: () => [...open.keys()].forEach(close) });
     return items;
   }
