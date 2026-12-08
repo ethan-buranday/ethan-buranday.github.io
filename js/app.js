@@ -336,7 +336,7 @@
     task.type = "button";
     task.className = "task";
     task.dataset.id = id;
-    task.innerHTML = `${iconHTML(app.icon, "ico-xs")}<span>${esc(app.title)}</span><span class="task-x" role="button" aria-label="Close ${esc(app.title)}" title="Close">×</span>`;
+    task.innerHTML = `${iconHTML(app.icon, "ico-xs")}<span>${esc(app.title)}</span>`;
     taskListEl.appendChild(task);
 
     const state = { el, task, minimized: false, maximized: false, prev: null };
@@ -392,7 +392,6 @@
     );
 
     task.addEventListener("click", (e) => {
-      if (e.target.closest(".task-x")) return close(id);
       if (s.minimized) { restore(id); focus(id); }
       else if (el.classList.contains("active")) minimize(id);
       else focus(id);
