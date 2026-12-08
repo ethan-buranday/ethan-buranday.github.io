@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Ethan Buranday · Portfolio</title>
+  <meta name="description" content="Ethan Buranday: MBA candidate at USC Marshall, former product engineer, working where games, entertainment and technology meet." />
+  <meta property="og:title" content="Ethan Buranday · Portfolio" />
+  <meta property="og:description" content="Games, entertainment and technology. Double-click around my desktop." />
+  <meta property="og:image" content="assets/ethan.jpg" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='13' height='13' rx='2' fill='%23f25022'/%3E%3Crect x='17' y='2' width='13' height='13' rx='2' fill='%2300a4ef'/%3E%3Crect x='2' y='17' width='13' height='13' rx='2' fill='%237fba00'/%3E%3Crect x='17' y='17' width='13' height='13' rx='2' fill='%23ffb900'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="desktop" class="desktop">
+    <!-- Wallpaper: original sky-and-hills scene drawn in SVG -->
+    <svg class="wallpaper" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#1d5fd1" />
+          <stop offset="0.55" stop-color="#5a9cf0" />
+          <stop offset="1" stop-color="#a9d3fb" />
+        </linearGradient>
+        <linearGradient id="hillBack" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#5fa83a" />
+          <stop offset="1" stop-color="#2f7a22" />
+        </linearGradient>
+        <linearGradient id="hillFront" x1="0" y1="0" x2="0.3" y2="1">
+          <stop offset="0" stop-color="#8bcf45" />
+          <stop offset="0.45" stop-color="#4f9e2c" />
+          <stop offset="1" stop-color="#26681a" />
+        </linearGradient>
+        <filter id="blur" x="-20%" y="-50%" width="140%" height="200%">
+          <feGaussianBlur stdDeviation="14" />
+        </filter>
+      </defs>
+      <rect width="1600" height="1000" fill="url(#sky)" />
+      <g fill="#fff" filter="url(#blur)" opacity="0.85">
+        <ellipse cx="260" cy="150" rx="190" ry="38" />
+        <ellipse cx="380" cy="120" rx="120" ry="40" />
+        <ellipse cx="1050" cy="90" rx="230" ry="34" />
+        <ellipse cx="1180" cy="120" rx="140" ry="30" />
+        <ellipse cx="720" cy="260" rx="160" ry="24" opacity="0.7" />
+        <ellipse cx="1420" cy="300" rx="150" ry="26" opacity="0.7" />
+        <ellipse cx="120" cy="380" rx="120" ry="20" opacity="0.6" />
+      </g>
+      <path d="M0 640 C 300 560, 520 600, 820 610 S 1350 560, 1600 600 L1600 1000 L0 1000 Z" fill="url(#hillBack)" />
+      <path d="M0 760 C 260 620, 620 560, 980 640 S 1450 760, 1600 720 L1600 1000 L0 1000 Z" fill="url(#hillFront)" />
+      <path d="M0 760 C 260 620, 620 560, 980 640" stroke="#b6e86a" stroke-width="6" fill="none" opacity="0.35" />
+    </svg>
+
+    <div id="icons" class="desktop-icons" role="list" aria-label="Desktop"></div>
+    <div id="windows"></div>
+  </div>
+
+  <!-- Start menu -->
+  <div id="start-menu" class="start-menu" hidden>
+    <div class="start-header">
+      <img id="start-avatar" alt="" />
+      <span id="start-name"></span>
+    </div>
+    <div class="start-body">
+      <ul class="start-left" id="start-left"></ul>
+      <ul class="start-right" id="start-right"></ul>
+    </div>
+    <div class="start-footer">
+      <button type="button" class="start-footer-btn" data-action="close-all"><span class="sf-icon sf-logoff"></span>Close All</button>
+      <button type="button" class="start-footer-btn" data-action="shutdown"><span class="sf-icon sf-power"></span>Turn Off</button>
+    </div>
+  </div>
+
+  <!-- Taskbar -->
+  <div class="taskbar" role="toolbar" aria-label="Taskbar">
+    <button type="button" id="start-button" class="start-button" aria-haspopup="true" aria-expanded="false">
+      <span class="start-flag" aria-hidden="true"><i></i><i></i><i></i><i></i></span>start
+    </button>
+    <div id="task-list" class="task-list"></div>
+    <div class="tray">
+      <span id="tray-hint" class="tray-icon" title="Help" aria-hidden="true"></span>
+      <span id="clock" class="clock"></span>
+    </div>
+  </div>
+
+  <div id="balloon" class="balloon" role="status" hidden>
+    <button type="button" class="balloon-close" aria-label="Dismiss">×</button>
+    <b>Welcome to Ethan's desktop</b>
+    <p>Double-click an icon to open it. Right-click anywhere for my contact info.</p>
+  </div>
+
+  <div id="context-menu" class="context-menu" role="menu" hidden></div>
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <div id="shutdown" class="shutdown" hidden>
+    <div class="shutdown-box">
+      <p>It's now safe to close this tab.</p>
+      <p class="shutdown-sub">Thanks for stopping by!</p>
+      <button type="button" id="power-on" class="xp-btn">Turn back on</button>
+    </div>
+  </div>
+
+  <script src="js/projects.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
