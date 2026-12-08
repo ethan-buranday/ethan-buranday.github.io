@@ -193,11 +193,9 @@
     })
     .join("");
 
-  /* Icon positions: draggable, remembered in localStorage */
+  /* Icon positions: draggable for this visit; a refresh restores the default layout */
   const ICON_W = 86, ICON_H = 88, CELL_W = 90, CELL_H = 92, PAD = 8;
-  const POS_KEY = "desktop-icon-positions";
   let iconPos = {};
-  try { iconPos = JSON.parse(localStorage.getItem(POS_KEY)) || {}; } catch (_) { iconPos = {}; }
 
   function defaultSlot(index) {
     const rows = Math.max(1, Math.floor((iconsEl.clientHeight - PAD * 2) / CELL_H));
@@ -216,12 +214,8 @@
       btn.style.top = p.y + "px";
     });
   }
-  function saveIconPos() {
-    try { localStorage.setItem(POS_KEY, JSON.stringify(iconPos)); } catch (_) {}
-  }
   function arrangeIcons() {
     iconPos = {};
-    try { localStorage.removeItem(POS_KEY); } catch (_) {}
     layoutIcons();
   }
   layoutIcons();
@@ -251,7 +245,6 @@
       btn.classList.remove("dragging");
       document.body.classList.remove("dragging");
       iconPos[btn.dataset.app] = { x: btn.offsetLeft, y: btn.offsetTop };
-      saveIconPos();
       suppressClick = true;
       setTimeout(() => (suppressClick = false), 0);
     };
