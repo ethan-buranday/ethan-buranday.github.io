@@ -89,7 +89,7 @@
             </button>`
           ).join("")}
         </div>
-        <div class="statusbar"><span>${PROJECTS.length} object${PROJECTS.length === 1 ? "" : "s"}</span><span>Double-click a project to open it</span></div>
+        <div class="statusbar"><span>${PROJECTS.length} object${PROJECTS.length === 1 ? "" : "s"}</span><span>${isTouch ? "Tap" : "Double-click"} a project to open it</span></div>
       </div>`,
   };
 
@@ -485,7 +485,10 @@
   // Links inside windows that open other windows; copy buttons
   windowsEl.addEventListener("click", (e) => {
     const opener = e.target.closest("[data-open]");
-    if (opener) openApp(opener.dataset.open);
+    // Folder items open on double-click (like Explorer); a single click just selects.
+    // Touch taps and keyboard Enter/Space (e.detail === 0) still open right away.
+    const isFolderItem = opener && opener.classList.contains("folder-item");
+    if (opener && (!isFolderItem || isTouch || e.detail === 0)) openApp(opener.dataset.open);
     const copy = e.target.closest("[data-copy]");
     if (copy) copyText(copy.dataset.copy);
   });
