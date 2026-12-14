@@ -136,6 +136,7 @@
       .map(
         (l) => `<li>
           <a href="${l.url}" target="_blank" rel="noopener" class="tp-link">${iconHTML(l.icon || "globe", "ico-sm")}<span>${esc(l.label)}</span></a>
+          ${l.status ? `<span class="link-status" title="${esc(l.status)}">${esc(l.status)}</span>` : ""}
           ${l.description ? `<p class="tp-desc">${esc(l.description)}</p>` : ""}
         </li>`
       )
@@ -174,6 +175,10 @@
                 ${p.tagline ? `<p class="proj-tagline">${esc(p.tagline)}</p>` : ""}
               </div>
             </header>
+            ${p.notice ? `<div class="proj-notice" role="note">
+              <span class="pn-icon" aria-hidden="true">!</span>
+              <div><b>${esc(p.notice.heading)}</b>${(p.notice.paragraphs || []).map((t) => `<p>${esc(t)}</p>`).join("")}</div>
+            </div>` : ""}
             ${p.oneLiner ? `<p class="proj-oneliner">${esc(p.oneLiner)}</p>` : ""}
             ${sections}
             ${built}

@@ -315,6 +315,39 @@ body.dragging, body.dragging * { user-select: none; cursor: inherit; }
   text-align: left;
 }
 .tp-link:hover span { text-decoration: underline; color: #428eff; }
+.link-status {
+  display: inline-block;
+  margin: 4px 0 0 28px;
+  padding: 1px 6px;
+  border: 1px solid #c9a227;
+  border-radius: 3px;
+  background: #fff4c2;
+  color: #6b4a00;
+  font-size: 11px;
+  font-weight: bold;
+}
+.proj-notice {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 14px 0 4px;
+  padding: 10px 12px;
+  border: 1px solid #c9a227;
+  border-radius: 4px;
+  background: #fff8d6;
+}
+.proj-notice b { font-size: 13px; color: #6b4a00; }
+.proj-notice p { margin: 4px 0 0; font-size: 13px; line-height: 1.5; }
+.pn-icon {
+  flex: none;
+  width: 24px; height: 24px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffe680, #f2b600 60%, #c98f00);
+  border: 1px solid #a87700;
+  color: #000;
+  font: bold 15px/1 Tahoma, sans-serif;
+}
 .tp-desc { margin: 3px 0 0 28px; color: #333; line-height: 1.4; font-size: 11px; }
 
 .proj-content { flex: 1; min-width: 0; overflow: auto; padding: 16px 22px 24px; }

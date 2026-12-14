@@ -37,6 +37,13 @@ window.PROJECTS = [
     title: "Game Pulse",
     icon: "pulse",
     tagline: "Live hype for every game across platforms",
+    // Remove this `notice` (and the `status` lines on the links) once the site is back up.
+    notice: {
+      heading: "Game Pulse is temporarily down",
+      paragraphs: [
+        "The Game Pulse website and its GitHub repository are currently offline because GitHub incorrectly flagged the repository. I'm working with GitHub Customer Support to resolve it, and the site will be back up once they've dealt with it. In the meantime, the Bluesky account is still active.",
+      ],
+    },
     oneLiner:
       "A live dashboard that ranks the 100 most talked-about games right now, using player and viewer numbers from Steam, Twitch, Kick and YouTube.",
     links: [
@@ -44,12 +51,14 @@ window.PROJECTS = [
         label: "Website",
         url: "https://gamepulsehq.github.io/",
         icon: "globe",
+        status: "Temporarily down until GitHub fixes it",
         description: "The live Game Pulse dashboard: the top 100 games ranked by trend score, refreshed every 30 minutes.",
       },
       {
         label: "GitHub Repository",
         url: "https://github.com/gamepulsehq/gamepulsehq.github.io",
         icon: "github",
+        status: "Temporarily down until GitHub fixes it",
         description: "The source code: the Python data collector, the React front end and the GitHub Actions workflow that publishes it.",
       },
       {
