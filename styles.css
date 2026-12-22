@@ -351,6 +351,7 @@ body.dragging, body.dragging * { user-select: none; cursor: inherit; }
 .tp-desc { margin: 3px 0 0 28px; color: #333; line-height: 1.4; font-size: 11px; }
 
 .proj-content { flex: 1; min-width: 0; overflow: auto; padding: 16px 22px 24px; }
+.proj-banner { display: block; width: 100%; height: auto; margin-bottom: 14px; border-radius: 4px; }
 .proj-header { display: flex; align-items: center; gap: 12px; padding-bottom: 10px; border-bottom: 2px solid #e2e8f6; }
 .proj-header h2 { margin: 0; font: bold 22px "Trebuchet MS", var(--font); color: #1c3f94; }
 .proj-tagline { margin: 3px 0 0; color: #555; font-size: 13px; }

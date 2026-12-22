@@ -35,7 +35,11 @@ window.PROJECTS = [
   {
     id: "game-pulse",
     title: "Game Pulse",
-    icon: "pulse",
+    icon: "assets/game-pulse/icon.svg",
+    banner: {
+      src: "assets/game-pulse/banner.jpg",
+      alt: "Game Pulse: Live Hype for Every Game Across Platforms. Weekly recap on Sundays, mid-week update on Wednesdays.",
+    },
     tagline: "Live hype for every game across platforms",
     // Remove this `notice` (and the `status` lines on the links) once the site is back up.
     notice: {

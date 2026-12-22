@@ -177,6 +177,7 @@
             </ul></div>
           </aside>
           <article class="proj-content">
+            ${p.banner ? `<img class="proj-banner" src="${esc(p.banner.src)}" alt="${esc(p.banner.alt || "")}" />` : ""}
             <header class="proj-header">
               ${iconHTML(p.icon, "ico-lg")}
               <div>
