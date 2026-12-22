@@ -373,6 +373,12 @@ body.dragging, body.dragging * { user-select: none; cursor: inherit; }
 .proj-section p { margin: 6px 0; }
 .proj-section ul { margin: 6px 0; padding-left: 20px; }
 .proj-section li { margin: 4px 0; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; margin-top: 8px; }
+.gallery figure { margin: 0; }
+.gallery a { display: block; border: 1px solid #a9c4f2; padding: 4px; background: #fff; }
+.gallery a:hover, .gallery a:focus-visible { border-color: #316ac5; box-shadow: 0 0 0 1px #316ac5; outline: none; }
+.gallery img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.gallery figcaption { margin-top: 4px; text-align: center; font-size: 11px; color: #555; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
 .tag {
   padding: 2px 8px;

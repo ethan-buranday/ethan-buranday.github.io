@@ -14,6 +14,8 @@ All content lives in [`js/projects.js`](js/projects.js). To add a project, copy 
 | `oneLiner` | Highlighted summary at the top of the window |
 | `links` | Items in the "Project Links" side panel, each with a short description |
 | `sections` | Headings with `paragraphs` and/or bullet `items` |
+| `gallery` | Images, each with `src`, `caption` and `alt` |
+| `notice` | Optional warning box at the top (a link can also have a `status` label) |
 | `builtWith` | Tech tags |
 | `desktop: false` | Optional: keep it off the desktop (still in Start menu and My Projects) |
 

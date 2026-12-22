@@ -10,7 +10,7 @@
  *
  *  icon: one of the built-in icon names (see ICONS in app.js:
  *        "pulse", "camera", "folder", "user", "globe", "github",
- *        "bluesky", "instagram", "linkedin", "mail", "doc")
+ *        "bluesky", "instagram", "youtube", "linkedin", "mail", "doc")
  *        OR a path to an image, e.g. "assets/my-project.png".
  * ─────────────────────────────────────────────────────────────
  */
@@ -115,6 +115,65 @@ window.PROJECTS = [
     builtWith: [
       "Python (FastAPI)", "React", "TypeScript", "Vite", "GitHub Actions", "GitHub Pages",
       "Steam Web API", "Twitch Helix API", "Kick API", "YouTube Data API", "SteamSpy", "RAWG", "Bluesky (AT Protocol)",
+    ],
+  },
+
+  {
+    id: "headspace",
+    title: "Headspace",
+    icon: "assets/headspace/icon.png",
+    tagline: "Whose eyes are you living in?",
+    oneLiner:
+      "An experimental psychological game about identity, perception, and the versions of ourselves that exist in someone else's gaze.",
+    links: [
+      {
+        label: "Instagram",
+        url: "https://www.instagram.com/headspacegame/",
+        icon: "instagram",
+        description: "The game's Instagram account, which I created and plan content for.",
+      },
+      {
+        label: "YouTube",
+        url: "https://www.youtube.com/@headspace_game",
+        icon: "youtube",
+        description: "The game's YouTube channel, which I created and plan content for.",
+      },
+    ],
+    sections: [
+      {
+        heading: "My role",
+        items: [
+          "<b>Title:</b> Associate Producer & Marketing Strategist",
+          "<b>Project:</b> USC Games MFA indie game",
+          "<b>Dates:</b> September 2026 – Present",
+          "<b>Team:</b> 25 members",
+          "<b>Status:</b> In development, planned for early 2027",
+        ],
+      },
+      {
+        heading: "Producer work",
+        items: [
+          "<b>Team coordination:</b> help organize meetings between the director and the engineering, tech art and development teams, and facilitate Friday standups.",
+          "<b>Clear next steps:</b> document decisions and action items after each standup, so every discipline knows its next deliverable.",
+          "<b>Shoots:</b> help organize the motion capture and live-action filming sessions.",
+          "<b>Release timeline:</b> help plan the timeline to release, maintain the milestone plan in Notion, and re-scope work as priorities shift.",
+        ],
+      },
+      {
+        heading: "Marketing work",
+        items: [
+          "<b>Brand:</b> presented the game's brand positioning, slogan and logo.",
+          "<b>Market research:</b> analyzed 5 comparable indie games to help define the target players and positioning.",
+          "<b>Social channels:</b> created the game's Instagram and YouTube channels.",
+          "<b>Content plan:</b> planned the content for those channels, with Instagram built on 3 creative content pillars.",
+          "<b>Festivals:</b> created a plan for submitting the game to game and film festivals.",
+        ],
+      },
+    ],
+    gallery: [
+      { src: "assets/headspace/logo-dark.png", caption: "Logo, dark version", alt: "Headspace logo: a white line-drawn eye with a small figure standing in the pupil, on black" },
+      { src: "assets/headspace/logo-light.png", caption: "Logo, light version", alt: "Headspace logo: a black line-drawn eye with a small figure standing in the pupil, on white" },
+      { src: "assets/headspace/meet-the-team-ethan.webp", caption: "\"Meet the Team\" post", alt: "Headspace Meet the Team post: Ethan Geoffrey Buranday, Associate Producer and Marketing Strategist" },
     ],
   },
 

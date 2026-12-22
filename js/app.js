@@ -16,6 +16,7 @@
     github: `<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="#24292f"/><path fill="#fff" d="M24 11a13 13 0 0 0-4.1 25.3c.65.12.9-.28.9-.62v-2.3c-3.6.8-4.4-1.7-4.4-1.7-.6-1.5-1.4-1.9-1.4-1.9-1.2-.8.1-.8.1-.8 1.3.1 2 1.3 2 1.3 1.2 2 3 1.4 3.8 1.1.1-.8.4-1.4.8-1.7-2.9-.3-5.9-1.4-5.9-6.4 0-1.4.5-2.6 1.3-3.5-.1-.3-.6-1.7.1-3.4 0 0 1.1-.4 3.6 1.3a12.4 12.4 0 0 1 6.5 0c2.5-1.7 3.6-1.3 3.6-1.3.7 1.8.3 3.1.1 3.4.8.9 1.3 2.1 1.3 3.5 0 5-3 6.1-5.9 6.4.5.4.9 1.2.9 2.4v3.6c0 .35.24.75.9.62A13 13 0 0 0 24 11z"/></svg>`,
     bluesky: `<svg viewBox="0 0 48 48"><rect x="3" y="3" width="42" height="42" rx="10" fill="#1185fe"/><path fill="#fff" d="M15.4 13.4c3.4 2.5 7 7.6 8.6 10.4 1.6-2.8 5.2-7.9 8.6-10.4 2.4-1.8 6.4-3.2 6.4 1.3 0 .9-.5 7.5-.8 8.6-1 3.8-4.9 4.8-8.3 4.2 6 1 7.5 4.4 4.2 7.8-6.2 6.4-8.9-1.6-9.6-3.6l-.5-1.5-.5 1.5c-.7 2-3.4 10-9.6 3.6-3.3-3.4-1.8-6.8 4.2-7.8-3.4.6-7.3-.4-8.3-4.2-.3-1.1-.8-7.7-.8-8.6 0-4.5 4-3.1 6.4-1.3z"/></svg>`,
     instagram: `<svg viewBox="0 0 48 48"><defs><linearGradient id="gI" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#fdb84a"/><stop offset=".45" stop-color="#e8336b"/><stop offset="1" stop-color="#6a3fd0"/></linearGradient></defs><rect x="4" y="4" width="40" height="40" rx="11" fill="url(#gI)"/><rect x="12" y="12" width="24" height="24" rx="7" fill="none" stroke="#fff" stroke-width="3"/><circle cx="24" cy="24" r="5.5" fill="none" stroke="#fff" stroke-width="3"/><circle cx="31.5" cy="16.5" r="1.8" fill="#fff"/></svg>`,
+    youtube: `<svg viewBox="0 0 48 48"><rect x="3" y="9" width="42" height="30" rx="9" fill="#f00"/><path d="M20 17.5v13L31 24z" fill="#fff"/></svg>`,
     linkedin: `<svg viewBox="0 0 48 48"><rect x="4" y="4" width="40" height="40" rx="6" fill="#0a66c2"/><rect x="11" y="20" width="6" height="17" fill="#fff"/><circle cx="14" cy="13.5" r="3.5" fill="#fff"/><path fill="#fff" d="M21 20h5.7v2.4c.9-1.6 2.9-2.9 5.6-2.9 5 0 5.7 3.3 5.7 7.4V37h-6v-8.7c0-2 0-4.2-2.6-4.2s-2.9 2-2.9 4V37H21z"/></svg>`,
     mail: `<svg viewBox="0 0 48 48"><defs><linearGradient id="gM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#dbe5f3"/></linearGradient></defs><rect x="4" y="10" width="40" height="28" rx="3" fill="url(#gM)" stroke="#6a86b4" stroke-width="2"/><path d="M5 12l19 15 19-15" fill="none" stroke="#6a86b4" stroke-width="2"/><circle cx="37" cy="34" r="7" fill="#e8483b" stroke="#a62a20"/><path d="M34 34h6" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>`,
     doc: `<svg viewBox="0 0 48 48"><path d="M10 4h20l9 9v31H10z" fill="#fff" stroke="#6a86b4" stroke-width="2"/><path d="M30 4v9h9" fill="#dbe5f3" stroke="#6a86b4" stroke-width="2"/><path d="M15 20h18M15 26h18M15 32h12" stroke="#7d9ccc" stroke-width="2"/></svg>`,
@@ -152,6 +153,14 @@
       )
       .join("");
 
+    const gallery = p.gallery && p.gallery.length
+      ? `<section class="proj-section"><h3>Gallery</h3><div class="gallery">${p.gallery
+          .map(
+            (g) => `<figure><a href="${esc(g.src)}" target="_blank" rel="noopener"><img src="${esc(g.src)}" alt="${esc(g.alt || g.caption || "")}" loading="lazy" /></a>${g.caption ? `<figcaption>${esc(g.caption)}</figcaption>` : ""}</figure>`
+          )
+          .join("")}</div></section>`
+      : "";
+
     const built = p.builtWith && p.builtWith.length
       ? `<section class="proj-section"><h3>Built with</h3><div class="tags">${p.builtWith.map((b) => `<span class="tag">${esc(b)}</span>`).join("")}</div></section>`
       : "";
@@ -181,6 +190,7 @@
             </div>` : ""}
             ${p.oneLiner ? `<p class="proj-oneliner">${esc(p.oneLiner)}</p>` : ""}
             ${sections}
+            ${gallery}
             ${built}
           </article>
         </div>
